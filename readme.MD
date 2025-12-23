@@ -22,7 +22,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/suravijha/deeptrust.git
+   git clone https://github.com/suravijha/deeptrust
    cd deeptrust-pro
 
 2. **Install Dependencies:**
