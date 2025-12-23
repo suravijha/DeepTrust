@@ -4,7 +4,6 @@ import plotly.express as px
 import nltk
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
 
-# Download the VADER lexicon (only happens once)
 nltk.download('vader_lexicon')
 
 st.set_page_config(page_title="DeepTrust", layout="wide")
@@ -25,7 +24,6 @@ def get_vader_sentiment(text):
 uploaded_file = st.file_uploader("Choose a CSV file", type="csv")
 
 if uploaded_file is not None:
-    # Use session state so data persists during dropdown changes
     if 'raw_df' not in st.session_state:
         st.session_state.raw_df = pd.read_csv(uploaded_file)
         st.session_state.analyzed_df = None
@@ -41,7 +39,6 @@ if uploaded_file is not None:
 
     if st.button("Run Audit"):
         with st.spinner("Analyzing..."):
-            # Create a copy so we don't overwrite the raw data
             analysis_df = df.copy()
             analysis_df['Sentiment'] = analysis_df[text_col].apply(get_vader_sentiment)
             st.session_state.analyzed_df = analysis_df
